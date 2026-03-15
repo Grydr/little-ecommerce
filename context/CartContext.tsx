@@ -15,11 +15,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([])
 
   const addItem = (item: CartItem) => {
-    setItems((prev) => [...prev, item])
+    setItems((prev) => {
+      const existing = prev.find((i) => i.id === item.id)
+
+      if (existing) {
+        return prev.map((i) => i.id === item.id ? { ...i, quantity: i.quantity + item.quantity } : i )
+      }
+
+      return [...prev, item]
+    })
   }
 
   const removeItem = (id: number) => {
-    setItems((prev) => prev.filter((i) => i.id !== id))
+    setItems((prev) => {
+      return prev.map(i => i.id === id ? { ...i, quantity: i.quantity - 1 } : i).filter(i => i.quantity > 0)
+    })
   }
 
   return (

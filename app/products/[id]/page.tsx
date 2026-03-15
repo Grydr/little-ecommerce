@@ -1,17 +1,18 @@
-"use client"
+"use client";
 
-import { useParams } from "next/navigation"
-import Image from "next/image"
-import { useProduct } from "@/hooks/useProduct"
-import { Button } from "@/components/ui/Button"
-import { useCart } from "@/context/CartContext"
+import { useParams } from "next/navigation";
+import Image from "next/image";
+import { useProduct } from "@/hooks/useProduct";
+import { Button } from "@/components/ui/Button";
+import { useCart } from "@/context/CartContext";
+import { MessageCircleMore, Star } from "lucide-react";
 
 export default function ProductDetailPage() {
-  const { id } = useParams()
-  const { data } = useProduct(id as string)
-  const { addItem } = useCart()
+  const { id } = useParams();
+  const { data } = useProduct(id as string);
+  const { addItem } = useCart();
 
-  if (!data) return <div>Loading...</div>
+  if (!data) return <div>Loading...</div>;
 
   return (
     <div
@@ -28,7 +29,7 @@ export default function ProductDetailPage() {
       "
     >
       <div className="flex justify-center">
-        <Image 
+        <Image
           src={data.image}
           alt={data.title}
           width={320}
@@ -68,7 +69,18 @@ export default function ProductDetailPage() {
             Add to Cart
           </Button>
         </div>
+
+        <div className="mt-6 flex items-center gap-4">
+          <button className="flex gap-2">
+            <MessageCircleMore size={28} />
+            <span>Chat Seller</span>
+          </button>
+          <button className="flex gap-2">
+            <Star size={28} />
+            <span>Rate</span>
+          </button>
+        </div>
       </div>
     </div>
-  )
+  );
 }

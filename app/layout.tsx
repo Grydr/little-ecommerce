@@ -5,6 +5,8 @@ import "./globals.css";
 import { Providers } from "@/context/providers";
 import { Navbar } from "@/components/layout/Navbar";
 
+import BackgroundImage from "@/assets/image/background-landingpage.jpg";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -30,7 +32,12 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Providers>
           <Navbar />
-          <main className="p-6">{children}</main>
+          <div
+            style={{ backgroundImage: `url(${BackgroundImage.src})` }}
+            className="h-[calc(100vh-73px)] bg-cover bg-center"
+          >
+            <main className="h-full">{children}</main>
+          </div>
         </Providers>
       </body>
     </html>
