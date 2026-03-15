@@ -36,7 +36,7 @@ export default function RootLayout({
             style={{ backgroundImage: `url(${BackgroundImage.src})` }}
             className="h-[calc(100vh-73px)] bg-cover bg-center"
           >
-            <main className="h-full">{children}</main>
+            <main className="h-full p-6">{children}</main>
           </div>
         </Providers>
       </body>

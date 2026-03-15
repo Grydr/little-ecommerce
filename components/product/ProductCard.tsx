@@ -9,6 +9,8 @@ export function ProductCard({ product }: { product: Product }) {
     <Link href={`/products/${product.id}`}>
       <div
         className="
+        w-full
+        max-w-55
         bg-white
         rounded-xl
         border

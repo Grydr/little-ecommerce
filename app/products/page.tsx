@@ -12,9 +12,8 @@ export default function ProductsPage() {
       <div
         className="
         grid
-        grid-cols-2
-        md:grid-cols-3
-        lg:grid-cols-5
+        grid-cols-[repeat(auto-fit,minmax(220px,220px))]
+        justify-center
         gap-6
         "
       >
@@ -28,9 +27,8 @@ export default function ProductsPage() {
     <div
       className="
       grid
-      grid-cols-2
-      md:grid-cols-3
-      lg:grid-cols-5
+      grid-cols-[repeat(auto-fit,minmax(220px,220px))]
+      justify-center
       gap-6
       "
     >

@@ -19,7 +19,7 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="text-xl font-bold text-(--primary) hover:opacity-80 transition-opacity"
+          className="text-3xl font-bold text-(--primary) hover:opacity-80 transition-opacity"
         >
           AlproShop
         </Link>
@@ -33,6 +33,7 @@ export function Navbar() {
                 href={href}
                 className={[
                   "transition-colors hover:text-(--primary)",
+                  "text-[1.1rem]",
                   isActive
                     ? "text-(--primary) border-b-2 border-(--primary) pb-0.5"
                     : "text-gray-600",
@@ -47,8 +48,8 @@ export function Navbar() {
             href="/cart"
             className="relative flex items-center gap-2 bg-(--primary) text-white px-4 py-2 rounded-full hover:opacity-90 transition-opacity"
           >
-            <ShoppingCart size={16} />
-            <span>Cart</span>
+            <ShoppingCart size={24} />
+            <span className="text-[1.1rem]">Cart</span>
             {items.length > 0 && (
               <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
                 {items.length}
